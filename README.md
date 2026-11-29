@@ -29,16 +29,58 @@ If matching foods are found, it sends an email notification using msmtp. Otherwi
 
 ## Setup
 
-1. Clone the GitHub repository.
-2. Install `curl`, `jq`, and `msmtp`.
-3. Add your favorite foods to `favorites.txt`, one food per line.
-4. Configure `msmtp` with your email account.
-5. Run the Bash script.
+### 1. Clone the repo and install the tools
+
+On macOS, open Terminal and run:
 
 ```bash
-chmod +x dining_alert.sh
-./dining_alert.sh
+git clone https://github.com/Dqnkzyy/Purdue-Dining-Alert.git
+cd Purdue-Dining-Alert
+brew install curl jq msmtp
 ```
+
+### 2. Configure `msmtp` for personal Gmail
+
+Enable 2-Step Verification on the Gmail account you want to send from, then create a [Google app password](https://myaccount.google.com/apppasswords).
+
+Create and open the config file in your home folder:
+
+```bash
+touch ~/.msmtprc
+chmod 600 ~/.msmtprc
+nano ~/.msmtprc
+```
+
+If the file is empty, paste this configuration. Replace both email placeholders with your sending Gmail address and enter the app password without spaces between its groups.
+
+```text
+defaults
+port 587
+tls on
+
+account gmail
+host smtp.gmail.com
+from YOUR_ADDRESS@gmail.com
+auth on
+user YOUR_ADDRESS@gmail.com
+password YOUR_APP_PASSWORD
+
+account default : gmail
+```
+
+Press **Control + O, Return,** then **Control + X** to save and exit.
+
+### 3. Add favorites and run the script
+
+Edit `favorites.txt` and enter one full food name per line. Capitalization does not matter.
+
+From the project folder, run:
+
+```bash
+bash dining_alert.sh you@example.com
+```
+
+Replace `you@example.com` with the address that should receive the alert. The script sends one email listing the dining hall, meal, and food for each match. If there are no matches, it prints `No favorite foods found today.` and sends no email.
 
 ## Usage
 
@@ -47,14 +89,9 @@ Edit `favorites.txt` to include the foods you want to monitor.
 Example:
 
 ```text
-Pizza
-Chicken Parmesan
-Mac and Cheese
-```
-
-Run the script using:
-```bash
-./dining_alert.sh
+Long Grain Rice
+Brownie
+Crinkle Cut Fries
 ```
 
 ## Roadmap
