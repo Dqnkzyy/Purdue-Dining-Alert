@@ -23,9 +23,11 @@ If matching foods are found, it sends an email notification using msmtp. Otherwi
 
 ## Tech Stack
 
-- **Language:** Bash / Java / etc.
-- **Libraries:** jq for parsing JSON and grep for searching menu items.
-- **External tools:** curl for retrieving dining menu data, msmtp for sending emails, and Purdue Dining's menu API as the data source.
+- **Language** — Bash
+- **Command-line tools** — `curl` fetches menus, `jq` extracts meal periods and food names, `grep` matches favorites, and `msmtp` sends email alerts.
+- **Data source** — Purdue Dining’s menu API
+- **Local storage** — `favorites.txt` stores one favorite food per line.
+- **Cloud hosting** — Amazon Lightsail running Ubuntu 24.04 LTS
 
 ## Setup
 
@@ -74,18 +76,6 @@ Press **Control + O, Return,** then **Control + X** to save and exit.
 
 Edit `favorites.txt` and enter one full food name per line. Capitalization does not matter.
 
-From the project folder, run:
-
-```bash
-bash dining_alert.sh you@example.com
-```
-
-Replace `you@example.com` with the address that should receive the alert. The script sends one email listing the dining hall, meal, and food for each match. If there are no matches, it prints `No favorite foods found today.` and sends no email.
-
-## Usage
-
-Edit `favorites.txt` to include the foods you want to monitor.
-
 Example:
 
 ```text
@@ -94,13 +84,49 @@ Brownie
 Crinkle Cut Fries
 ```
 
+From the project folder, run:
+
+```bash
+bash dining_alert.sh you@example.com
+```
+
+Replace `you@example.com` with the address that should receive the alert. The script sends one email listing the dining hall, meal, and food for each match. If there are no matches, it prints `No favorite foods found today.` and sends no email.
+
+## Cloud Deployment
+
+Purdue Dining Alert runs on an Ubuntu 24.04 LTS server on Amazon Lightsail.
+
+1. Open the [Amazon Lightsail console](https://lightsail.aws.amazon.com/) and click **Create an instance**. Choose **Linux operating system**, then **Ubuntu 24.04 LTS**. Select a **General purpose, Dual stack** plan and name the instance `purdue-dining-alert`. [AWS setup guide](https://docs.aws.amazon.com/lightsail/latest/userguide/how-to-create-amazon-lightsail-instance-virtual-private-server-vps.html)
+
+2. Once the instance is running, click **Connect using SSH**. In the browser terminal, install the dependencies and clone the repository.
+
+   ```bash
+   sudo apt update
+   sudo apt install git curl jq msmtp
+   git clone https://github.com/Dqnkzyy/Purdue-Dining-Alert.git
+   cd Purdue-Dining-Alert
+   ```
+
+3. Follow the Gmail configuration steps in **Setup** to create `~/.msmtprc` on the server as the `ubuntu` user. Use your own sending Gmail address and Google app password. Keep this file outside the Git repository.
+
+4. Open `favorites.txt` with `nano favorites.txt`. Add one full food name per line.
+
+5. Run the script on the server. Replace `you@example.com` with the email address that should receive the alert.
+
+   ```bash
+   bash dining_alert.sh you@example.com
+   ```
+
+   When a favorite is on the menu, the script sends one email listing the dining hall, meal period, and food name.
+
+
 ## Roadmap
 
 - [x] Retrieve Purdue dining hall menu data using `curl`.
 - [x] Parse the menu data using `jq`.
 - [x] Compare menu items against foods in `favorites.txt`.
 - [x] Send email notifications using `msmtp`.
-- [ ] Run the script on a cloud server so it works even when my computer is off.
+- [x] Run the script on a cloud server so it works even when my computer is off.
 - [ ] Use `cron` to automatically run the script daily.
 
 ## Author
