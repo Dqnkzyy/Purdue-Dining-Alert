@@ -28,6 +28,7 @@ If matching foods are found, it sends an email notification using msmtp. Otherwi
 - **Data source** — Purdue Dining’s menu API
 - **Local storage** — `favorites.txt` stores one favorite food per line.
 - **Cloud hosting** — Amazon Lightsail running Ubuntu 24.04 LTS
+- **Scheduling** — `cron` runs the script daily at 6:00 a.m. Purdue time.
 
 ## Setup
 
@@ -119,6 +120,27 @@ Purdue Dining Alert runs on an Ubuntu 24.04 LTS server on Amazon Lightsail.
 
    When a favorite is on the menu, the script sends one email listing the dining hall, meal period, and food name.
 
+### Daily Scheduling with Cron
+
+Setup for the Lightsail server to check Purdue's menus every day at 6:00 a.m. Purdue time. It sends an email when it finds a favorite food.
+
+1. Connect to the Lightsail instance using SSH. Install `cron` and set the server's time zone:
+
+   ```bash
+   sudo apt install cron
+   sudo timedatectl set-timezone America/Indiana/Indianapolis
+   date
+   ```
+
+2. As the `ubuntu` user, run `crontab -e`. If asked to choose an editor, select Nano. Add this entry on one line and replace `you@example.com` with the recipient address:
+
+   ```cron
+   0 6 * * * cd /home/ubuntu/Purdue-Dining-Alert && /bin/bash dining_alert.sh you@example.com >> /home/ubuntu/dining-alert.log
+   ```
+
+   In Nano, press **Control + O** and **Enter**, then **Control + X**. Run `crontab -l` to confirm the entry was saved.
+
+
 
 ## Roadmap
 
@@ -127,9 +149,9 @@ Purdue Dining Alert runs on an Ubuntu 24.04 LTS server on Amazon Lightsail.
 - [x] Compare menu items against foods in `favorites.txt`.
 - [x] Send email notifications using `msmtp`.
 - [x] Run the script on a cloud server so it works even when my computer is off.
-- [ ] Use `cron` to automatically run the script daily.
+- [x] Use `cron` to automatically run the script daily.
 
 ## Author
 
 Ivan Ivanov
-Github: https://github.com/Dqnkzyy 
+Github: https://github.com/Dqnkzyy
