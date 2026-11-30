@@ -173,6 +173,10 @@ Wiley — Dinner — Long Grain Rice
 
 The results depend on the day's menus. If none of your favorites are served, the script prints `No favorite foods found today.` and sends no email.
 
+## Demo
+
+[Watch the Purdue Dining Alert walkthrough](https://drive.google.com/file/d/1Imp-G6TOlKgcWB1UpzzbF0Uyouw0ys8y/view?usp=sharing)
+
 ## Roadmap
 
 - [x] Retrieve Purdue dining hall menu data using `curl`.
