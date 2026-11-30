@@ -140,7 +140,38 @@ Setup for the Lightsail server to check Purdue's menus every day at 6:00 a.m. Pu
 
    In Nano, press **Control + O** and **Enter**, then **Control + X**. Run `crontab -l` to confirm the entry was saved.
 
+## Example Input and Output
 
+### Input
+
+Add one full food name per line to `favorites.txt`:
+
+```text
+Long Grain Rice
+Brownie
+Crinkle Cut Fries
+```
+
+Run the script with the email address that should receive the alert:
+
+```bash
+bash dining_alert.sh you@example.com
+```
+
+### Example email
+
+```text
+Subject: Purdue Dining Alert
+
+Earhart — Dinner — Brownie
+Earhart — Dinner — Crinkle Cut Fries
+Earhart — Dinner — Long Grain Rice
+Ford — Dinner — Brownie
+Hillenbrand — Dinner — Crinkle Cut Fries
+Wiley — Dinner — Long Grain Rice
+```
+
+The results depend on the day's menus. If none of your favorites are served, the script prints `No favorite foods found today.` and sends no email.
 
 ## Roadmap
 
